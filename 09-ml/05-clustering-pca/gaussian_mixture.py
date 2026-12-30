@@ -4,6 +4,7 @@ from pyspark.ml import Pipeline
 from pyspark.ml.feature import StandardScaler, VectorAssembler
 from pyspark.ml.clustering import GaussianMixture
 from pyspark.ml.evaluation import ClusteringEvaluator
+from pyspark.ml.functions import vector_to_array
 
 spark = SparkSession.builder.appName("gaussian-mixture").getOrCreate()
 spark.sparkContext.setLogLevel("ERROR")
@@ -47,6 +48,13 @@ def segmentar(k):
         F.round(F.mean("frecuencia"), 2).alias("frecuencia_media"),
         F.round(F.mean("importe"), 2).alias("importe_medio"),
         F.count("*").alias("n")).orderBy("prediction").show()
+    if k == 3:
+        pred = pred.withColumn("probabilidades", vector_to_array("probability"))
+        pred.filter(F.col("cliente_id").isin(5, 2)) \
+            .select("cliente_id", "prediction", "probabilidades") \
+            .orderBy("cliente_id").show(truncate=False)
+        print("clientes sin grupo con confianza >= 0.60:",
+              pred.filter(F.array_max("probabilidades") < 0.60).count())
 
 segmentar(2)
 segmentar(3)

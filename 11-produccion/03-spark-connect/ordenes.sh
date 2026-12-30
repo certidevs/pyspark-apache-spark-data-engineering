@@ -18,6 +18,10 @@ cd ../connect-cliente
 uv init --bare --no-workspace --python 3.12
 cp ../brujula-spark/cliente.py .
 uv add pyspark-client "pandas>=2.2,<3"
+cat > solo_cliente.csv <<'CSV'
+id
+1
+CSV
 
 uv run python cliente.py basico
 

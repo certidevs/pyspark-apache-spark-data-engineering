@@ -3,6 +3,7 @@ import os
 import random
 import time
 import urllib.request
+from urllib.parse import urlparse
 from pyspark import StorageLevel
 from pyspark.sql import SparkSession
 
@@ -44,7 +45,8 @@ def medir(nivel, liberar=True):
 
 print("MEMORY_ONLY:    ", medir(StorageLevel.MEMORY_ONLY))
 print("MEMORY_AND_DISK:", medir(StorageLevel.MEMORY_AND_DISK, liberar=False))
-print(f"Spark UI en http://localhost:{puerto}", flush=True)
+puerto_real = urlparse(sc.uiWebUrl).port
+print(f"Spark UI en http://localhost:{puerto_real}", flush=True)
 if os.environ.get("ESPERAR_UI"):
     time.sleep(int(os.environ["ESPERAR_UI"]))
 spark.stop()

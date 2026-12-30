@@ -18,7 +18,7 @@ ventas = spark.read.schema(
 productos = spark.read.schema("producto_id int, producto string, categoria string") \
     .option("header", True).csv("datos/productos.csv")
 
-# Una compra es una senal positiva: cuantas unidades compro, no una nota.
+# Una compra es una señal positiva: cuántas unidades compró, no una nota.
 compras = (ventas.join(pedidos.select("pedido_id", "cliente_id"), "pedido_id")
            .join(productos, "producto")
            .groupBy("cliente_id", "producto_id")

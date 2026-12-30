@@ -20,6 +20,7 @@ modo = sys.argv[1] if len(sys.argv) > 1 else "basico"
 def error(texto, excepcion):
     mensaje = str(excepcion)
     codigos = (
+        "NOT_IMPLEMENTED",
         "JVM_ATTRIBUTE_NOT_SUPPORTED",
         "UNRESOLVED_COLUMN.WITH_SUGGESTION",
         "PATH_NOT_FOUND",

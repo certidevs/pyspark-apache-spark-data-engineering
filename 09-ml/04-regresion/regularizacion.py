@@ -61,10 +61,14 @@ print("intercepto:", round(float(modelo.stages[-1].intercept), 2))
 print("coeficientes:", [round(float(x), 2) for x in modelo.stages[-1].coefficients])
 print("normal pValues:", [round(float(x), 4) for x in modelo.stages[-1].summary.pValues])
 
-modelo_lbfgs = pipeline(LinearRegression(
-    labelCol="gasto_futuro", featuresCol="features_escaladas", maxIter=100,
-    regParam=50.0, elasticNetParam=0.0, solver="l-bfgs")).fit(train)
-try:
-    print("l-bfgs pValues:", modelo_lbfgs.stages[-1].summary.pValues)
-except Exception as error:
-    print("l-bfgs error:", str(error))
+for nombre, elastic_net in (("L2", 0.0), ("L1", 1.0)):
+    modelo_regularizado = pipeline(LinearRegression(
+        labelCol="gasto_futuro", featuresCol="features_escaladas", maxIter=100,
+        regParam=50.0, elasticNetParam=elastic_net, solver="l-bfgs")).fit(train)
+    coeficientes = [round(float(x), 2) for x in modelo_regularizado.stages[-1].coefficients]
+    print(f"{nombre} coeficientes:", coeficientes)
+    if nombre == "L2":
+        try:
+            print("l-bfgs pValues:", modelo_regularizado.stages[-1].summary.pValues)
+        except Exception as error:
+            print("l-bfgs error:", str(error))

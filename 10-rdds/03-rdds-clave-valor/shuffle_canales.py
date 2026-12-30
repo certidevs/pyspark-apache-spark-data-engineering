@@ -3,6 +3,7 @@ import os
 import time
 import urllib.request
 from decimal import Decimal
+from urllib.parse import urlparse
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
@@ -51,7 +52,8 @@ for s in sorted(stages, key=lambda x: x["stageId"]):
         nombre = s["name"].split(" at ")[0]
         print(f"stage {s['stageId']:2d} {nombre:12s} {s['shuffleWriteBytes']:6d} B")
 
-print(f"Spark UI en http://localhost:{puerto}", flush=True)
+puerto_real = urlparse(sc.uiWebUrl).port
+print(f"Spark UI en http://localhost:{puerto_real}", flush=True)
 if os.environ.get("ESPERAR_UI"):
     time.sleep(int(os.environ["ESPERAR_UI"]))
 spark.stop()
