@@ -1,0 +1,47 @@
+# Entorno y configuración local
+.venv/
+.env
+
+# Estos archivos son parte del repositorio público, no de la configuración local
+!pyproject.toml
+!uv.lock
+!.python-version
+
+# Datos descargados: se recuperan con datos/descargar.py
+datos/*.zip
+datos/*.csv
+datos/*.jsonl
+datos/*.gz
+datos/muestra.*
+datos/ratings.csv
+datos/flujo/
+
+# Carpetas de trabajo: las crean preparar.py y la lección de Spark Connect
+brujula-spark/
+connect-cliente/
+
+# Salidas de Spark, flujos y pruebas
+salida/
+checkpoint/
+tablas/
+almacen/
+pipeline-storage/
+registros/
+llegada/
+staging/
+pendientes/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Python, pruebas y cuadernos
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store

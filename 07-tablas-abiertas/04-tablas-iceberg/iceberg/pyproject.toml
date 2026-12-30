@@ -1,0 +1,12 @@
+[project]
+name = "brujula-iceberg"
+version = "0.1.0"
+description = "Entorno aislado para las tablas Iceberg del curso"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "pyspark[sql]==4.1.4",
+    "pandas>=2.2,<3",
+]
+
+[tool.uv]
+package = false

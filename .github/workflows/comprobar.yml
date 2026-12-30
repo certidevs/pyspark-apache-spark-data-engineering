@@ -1,0 +1,38 @@
+name: Comprobar
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Instalar las bibliotecas
+        run: uv sync --locked
+      - name: Descargar los datos del curso
+        run: uv run python datos/descargar.py
+      - name: Compilar todo el Python
+        run: uv run python -m compileall -q -x '\.venv' .
+      - name: Pruebas
+        run: uv run pytest -q
+      - name: Prácticas y sus soluciones
+        run: uv run python .github/scripts/comprobar_practicas.py
+      - name: Una lección de cada módulo
+        run: uv run python .github/scripts/comprobar_lecciones.py
+      - name: El cuaderno
+        run: |
+          uv run python preparar.py 02-instalacion-entorno/04-jupyter-databricks
+          cd brujula-spark
+          uv run jupyter nbconvert --to notebook --execute --stdout ventas_por_canal.ipynb > /dev/null

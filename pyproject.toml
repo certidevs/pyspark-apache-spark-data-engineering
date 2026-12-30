@@ -1,0 +1,34 @@
+[project]
+name = "pyspark-apache-spark-data-engineering"
+version = "0.1.0"
+description = "Código, datos y prácticas del curso PySpark y Apache Spark"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "pyspark[sql,connect,pandas_on_spark,pipelines,ml]==4.3.0",
+    "delta-spark==4.5.0",
+    "pandas>=2.2,<3",
+    "pyarrow>=18",
+    "numpy>=1.26",
+    "matplotlib>=3.9",
+    "plotly>=5.24",
+    "scikit-learn>=1.5",
+    "xgboost>=3.0",
+    "confluent-kafka>=2.5",
+    "requests>=2.32",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.29",
+    "nbconvert>=7.16",
+    "pytest>=8",
+]
+
+[tool.uv]
+# El repositorio no se instala como paquete: cada lección se ejecuta tal cual.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "plantillas", "11-produccion/01-testing"]

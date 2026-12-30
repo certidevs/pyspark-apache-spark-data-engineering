@@ -1,0 +1,17 @@
+{
+  "apiVersion": "spark.apache.org/v1",
+  "kind": "SparkApplication",
+  "metadata": {
+    "name": "brujula-etl"
+  },
+  "spec": {
+    "pyFiles": "local:///opt/brujula/carga.py",
+    "runtimeVersions": {
+      "sparkVersion": "4.3.0"
+    },
+    "sparkConf": {
+      "spark.kubernetes.container.image": "apache/spark:4.3.0-python3",
+      "spark.kubernetes.authenticate.driver.serviceAccountName": "spark"
+    }
+  }
+}
